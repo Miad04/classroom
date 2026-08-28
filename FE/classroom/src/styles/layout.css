@@ -1,0 +1,140 @@
+/* ============================================================
+   layout.css — Classroom Management System
+   Template: Dark sidebar (always visible desktop) + Light content
+   ============================================================ */
+
+:root {
+    --header-height: 60px;
+    --footer-height: 50px;
+    --sidebar-width: 200px;
+    --color-header: #1f2937;
+    --color-sidebar: #374151;
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+}
+
+/* ── Root wrapper ── */
+.layout {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Header — spans full width, fixed at top ── */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    background: var(--color-header);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ── Body row: sidebar + content ── */
+.layout-body {
+    display: flex;
+    flex: 1;
+    /* push body below fixed header */
+    padding-top: var(--header-height);
+    /* push body above fixed footer */
+    padding-bottom: var(--footer-height);
+    min-height: 100vh;
+}
+
+/* ── Sidebar — fixed to left, always visible on desktop ── */
+.sidebar {
+    position: fixed;
+    top: var(--header-height);
+    left: 0;
+    bottom: var(--footer-height);
+    width: var(--sidebar-width);
+    background: var(--color-sidebar);
+    color: white;
+    padding: 16px 12px;
+    z-index: 50;
+    overflow-y: auto;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    transition: transform 0.25s ease;
+}
+
+.sidebar ul {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.sidebar a,
+.sidebar button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #d1d5db;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+}
+
+.sidebar a.active {
+    background: var(--color-primary);
+    color: white;
+    font-weight: 600;
+}
+
+/* ── Main content area — offset by sidebar width on desktop ── */
+.content {
+    flex: 1;
+    margin-left: var(--sidebar-width);
+    padding: 24px;
+    background: #f9fafb;
+    min-height: calc(100vh - var(--header-height) - var(--footer-height));
+}
+
+/* ── Footer — fixed at bottom, full width ── */
+.footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--footer-height);
+    background: var(--color-header);
+    color: #9ca3af;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    z-index: 100;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ── Mobile: sidebar is a drawer (hidden by default) ── */
+@media (max-width: 767px) {
+    .sidebar {
+        transform: translateX(-100%);
+        width: 220px;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .content {
+        margin-left: 0;
+        padding: 16px;
+    }
+}

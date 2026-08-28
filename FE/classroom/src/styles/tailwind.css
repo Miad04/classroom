@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+  --header-height: 60px;
+  --footer-height: 50px;
+}
+
+.header { height: var(--header-height); }
+.footer { height: var(--footer-height); }
+
+@theme {
+    /* Màu thương hiệu */
+    --color-primary: #2563eb;
+    --color-primary-hover: #1d4ed8;
+    --color-danger: #dc2626;
+    --color-danger-hover: #b91c1c;
+
+    /* Màu layout (Header, Sidebar, Footer) */
+    --color-header: #1f2937;
+    --color-sidebar: #374151;
+
+    /* Font */
+    --font-sans: "Inter", system-ui, sans-serif;
+}
+
+/* Toast animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Content area padding */
+.content {
+  padding: 1.5rem;
+  background-color: #f9fafb;
+  min-height: calc(100vh - var(--header-height) - var(--footer-height));
+}
